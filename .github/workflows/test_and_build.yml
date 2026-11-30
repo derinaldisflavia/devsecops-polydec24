@@ -13,6 +13,8 @@ jobs:
           node-version: 24
       - name: ​🍁 Install dependencies
         run: npm install
+      - name: 🔥 Execute the SCA
+        run: npm audit
       - name: ​🌰 Build the application
         run: npm run build
       - name: ​🐞 Execute the tests
