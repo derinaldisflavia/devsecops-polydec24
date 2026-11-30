@@ -16,11 +16,9 @@ export default async function handler(req, res) {
   // VULNERABILITY: SQL Injection - user input directly concatenated into query
   const userId = req.query.id;
   const query = `SELECT * FROM users WHERE id = $1`;
-
-  const result = await client.query(query, [userId])
   
   try {
-    const result = await client.query(query);
+    const result = await client.query(query, [userId]);
     res.status(200).json({ user: result.rows[0] });
   } catch (error) {
     res.status(500).json({ error: 'Database error' });
