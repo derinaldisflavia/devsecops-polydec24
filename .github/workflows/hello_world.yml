@@ -1,0 +1,12 @@
+name: Hello World
+run-name: The workflow pass and echo of the content of hello_world.txt
+on: [push]
+jobs:
+  hello_world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+      - name: Echo hello_world.txt
+        run: echo "$(cat hello_world.txt)"
+        
