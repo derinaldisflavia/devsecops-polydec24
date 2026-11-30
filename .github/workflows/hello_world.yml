@@ -5,8 +5,8 @@ jobs:
   hello_world:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
+      - name: ✈️ Checkout repo
         uses: actions/checkout@v6
-      - name: Echo hello_world.txt
+      - name: 🔥 Echo hello_world.txt
         run: echo "$(cat hello_world.txt)"
         
